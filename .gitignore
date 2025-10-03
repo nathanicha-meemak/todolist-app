@@ -1,0 +1,6 @@
+# Node modules
+backend/API-NodeJS/node_modules/
+frontend/to do list/ToDoList/node_modules/
+
+# Database file
+backend/API-NodeJS/*.db
