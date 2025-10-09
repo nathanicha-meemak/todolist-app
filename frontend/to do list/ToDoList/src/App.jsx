@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
+
 export default function App() {
   const [tasks, setTasks] = useState([]);
   const [name, setName] = useState("");
@@ -7,7 +9,7 @@ export default function App() {
   const [editId, setEditId] = useState(null);
 
   const getTasks = async () => {
-    const res = await fetch("http://localhost:3000/tasks");
+    const res = await fetch(`${API_URL}/tasks`);
     const data = await res.json();
     setTasks(data);
   };
@@ -20,7 +22,7 @@ export default function App() {
     if (!name.trim() || !dateStart) return;
 
     try {
-      const res = await fetch("http://localhost:3000/tasks", {
+      const res = await fetch(`${API_URL}/tasks`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, date_start: dateStart }),
@@ -49,7 +51,7 @@ export default function App() {
 
  const saveEdit = async () => {
   try {
-    const res = await fetch(`http://localhost:3000/tasks/${editId}`, {
+    const res = await fetch(`${API_URL}/${editId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, date_start: dateStart, finished }),
@@ -67,7 +69,7 @@ export default function App() {
  const deleteTask = async (id) => {
   if (!confirm("Are you sure you want to delete this task?")) return;
   try {
-    const res = await fetch(`http://localhost:3000/tasks/${id}`, {
+    const res = await fetch(`${API_URL}/${id}`, {
       method: "DELETE",
     });
     getTasks();
