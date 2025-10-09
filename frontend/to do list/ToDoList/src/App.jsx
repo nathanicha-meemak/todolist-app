@@ -47,18 +47,35 @@ export default function App() {
     setFinished(task.finished);
   };
 
-  const saveEdit = () => {
-    setTasks(
-      tasks.map((t) =>
-        t.id === editId ? { ...t, name, date_start: dateStart, finished } : t
-      )
-    );
-    resetForm();
-  };
+ const saveEdit = async () => {
+  try {
+    const res = await fetch(`http://localhost:3000/tasks/${editId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, date_start: dateStart, finished }),
+    });
+   
 
-  const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
-  };
+    getTasks(); 
+    resetForm();
+  } catch (err) {
+    console.error("Error updating:", err);
+  }
+};
+
+
+ const deleteTask = async (id) => {
+  if (!confirm("Are you sure you want to delete this task?")) return;
+  try {
+    const res = await fetch(`http://localhost:3000/tasks/${id}`, {
+      method: "DELETE",
+    });
+    getTasks();
+  } catch (err) {
+    console.error("Error deleting:", err);
+  }
+};
+
 
   const formatDate = (dateStr) => {
     if (!dateStr) return "";
@@ -74,7 +91,7 @@ export default function App() {
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="ชื่องาน..."
+        placeholder="To Do..."
         className="input"
       />
 

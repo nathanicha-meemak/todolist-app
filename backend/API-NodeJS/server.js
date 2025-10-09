@@ -29,6 +29,31 @@ app.post("/tasks", (req, res) => {
   );
 });
 
+app.put("/tasks/:id" , (req,res) => {
+const {id} = req.params;
+const {name,date_start,finished} = req.body;
+console.log("update:",req.body);
+
+ db.run(
+    `UPDATE tasks SET name = ?, date_start = ?, finished = ? WHERE id = ?`,
+    [name, date_start, finished ? 1 : 0, id],
+    function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ message: "Updated successfully", id });
+    }
+  );
+});
+
+app.delete("/tasks/:id", (req, res) => {
+  const { id } = req.params;
+  console.log("Delete task id:", id);
+
+  db.run(`DELETE FROM tasks WHERE id = ?`, [id], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ message: "Deleted successfully", id });
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
