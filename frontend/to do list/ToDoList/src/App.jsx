@@ -51,7 +51,7 @@ export default function App() {
 
  const saveEdit = async () => {
   try {
-    const res = await fetch(`${API_URL}/${editId}`, {
+    const res = await fetch(`${API_URL}/tasks/${editId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, date_start: dateStart, finished }),
@@ -69,7 +69,7 @@ export default function App() {
  const deleteTask = async (id) => {
   if (!confirm("Are you sure you want to delete this task?")) return;
   try {
-    const res = await fetch(`${API_URL}/${id}`, {
+    const res = await fetch(`${API_URL}/tasks/${id}`, {
       method: "DELETE",
     });
     getTasks();
